@@ -26,9 +26,13 @@ Open Codex or Claude Code in a new, empty folder and say:
 
 Your assistant shows you pictures and asks what you like. Start with 24 pieces: every part uses some of your plan.
 
-## Free and full version
+## Free
 
-Designing a character, drawing its parts and making sets of up to 24 pieces is free, without an account. The full version makes sets of up to 10,000 pieces. If you have it, say "sign in to Traitsmith" in the chat. Your drawings stay on your computer. To mix a set, Traitsmith sends the names, colours and rarity of the parts to ROO Studios and gets back which piece wears what, so that step needs internet.
+Traitsmith is free, for sets of up to 10,000 pieces, and you don't need an account. Drawing uses your own Codex or Claude plan.
+
+Every picture has a small "Made with ROO Studios" mark. With the mark you can use and sell your collection for free. Without it, it costs $99 or more, once for a collection, at [roostudios.net](https://roostudios.net/#clean). You get a code there: say "take the mark off" in the chat. The pieces stay the same.
+
+Your drawings stay on your computer. To mix a set, Traitsmith sends the names, colours and rarity of the parts to ROO Studios and gets back which piece wears what, so that step needs internet.
 
 ## Licence
 

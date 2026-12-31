@@ -1942,7 +1942,8 @@ var require_saxes = __commonJS({
 });
 
 // src/cli.ts
-import { readFile as readFile6, writeFile as writeFile3 } from "node:fs/promises";
+import { randomUUID } from "node:crypto";
+import { readFile as readFile5, writeFile as writeFile3 } from "node:fs/promises";
 
 // node_modules/zod/v4/classic/external.js
 var external_exports = {};
@@ -22511,6 +22512,12 @@ function original(idea) {
 }
 var firstLook = (idea) => ({ bg: Object.values(idea.backgrounds)[0], skin: Object.values(idea.skins)[0], parts: {} });
 
+// src/mark.ts
+var MARK = '\n<metadata>Made with ROO Studios, roostudios.net</metadata>\n<g id="made-with-roo-studios"><rect x="893" y="1182" width="333" height="44" rx="22" fill="#101018" fill-opacity=".62"/><path fill="#ffffff" d="M910.9 1213.1V1193.7H914.2L921.5 1203.6H919.9L927 1193.7H930.4V1213.1H926.8V1197.8L928.2 1198.1L920.8 1207.9H920.4L913.2 1198.1L914.4 1197.8V1213.1ZM938.1 1213.4Q936.6 1213.4 935.5 1212.9Q934.4 1212.4 933.8 1211.5Q933.2 1210.6 933.2 1209.3Q933.2 1208.2 933.7 1207.3Q934.3 1206.3 935.4 1205.7Q936.5 1205.1 938.1 1204.8L942.7 1204.1V1206.7L938.8 1207.4Q937.8 1207.5 937.3 1208Q936.8 1208.5 936.8 1209.2Q936.8 1210 937.3 1210.4Q937.9 1210.8 938.7 1210.8Q939.8 1210.8 940.6 1210.4Q941.4 1209.9 941.9 1209.1Q942.3 1208.3 942.3 1207.3V1203.7Q942.3 1202.8 941.6 1202.2Q940.9 1201.6 939.7 1201.6Q938.6 1201.6 937.8 1202.2Q937 1202.7 936.6 1203.7L933.8 1202.3Q934.2 1201.2 935.1 1200.4Q936 1199.6 937.2 1199.1Q938.4 1198.7 939.9 1198.7Q941.6 1198.7 942.9 1199.3Q944.2 1199.9 945 1201.1Q945.7 1202.2 945.7 1203.7V1213.1H942.5V1210.7L943.2 1210.6Q942.7 1211.5 941.9 1212.2Q941.2 1212.8 940.2 1213.1Q939.3 1213.4 938.1 1213.4ZM955.5 1213.4Q953.4 1213.4 951.8 1212.4Q950.2 1211.5 949.2 1209.8Q948.3 1208.1 948.3 1206Q948.3 1203.9 949.2 1202.3Q950.2 1200.6 951.8 1199.6Q953.4 1198.7 955.4 1198.7Q957.1 1198.7 958.3 1199.3Q959.6 1199.9 960.3 1201.1L959.8 1201.8V1193.4H963.2V1213.1H960V1210.4L960.3 1211Q959.6 1212.2 958.3 1212.8Q957 1213.4 955.5 1213.4ZM955.8 1210.3Q957 1210.3 957.9 1209.7Q958.8 1209.2 959.3 1208.2Q959.8 1207.3 959.8 1206Q959.8 1204.8 959.3 1203.8Q958.8 1202.9 957.9 1202.3Q957 1201.8 955.8 1201.8Q954.7 1201.8 953.8 1202.3Q952.9 1202.9 952.4 1203.8Q951.8 1204.8 951.8 1206Q951.8 1207.3 952.4 1208.2Q952.9 1209.2 953.8 1209.7Q954.7 1210.3 955.8 1210.3ZM973.1 1213.4Q970.9 1213.4 969.2 1212.4Q967.6 1211.4 966.7 1209.8Q965.8 1208.1 965.8 1206Q965.8 1203.9 966.7 1202.2Q967.6 1200.6 969.2 1199.6Q970.8 1198.7 972.8 1198.7Q974.5 1198.7 975.7 1199.2Q977 1199.7 977.9 1200.7Q978.8 1201.7 979.2 1202.9Q979.7 1204.1 979.7 1205.6Q979.7 1205.9 979.6 1206.3Q979.6 1206.7 979.5 1207H968.6V1204.4H977.6L976 1205.6Q976.2 1204.4 975.9 1203.5Q975.5 1202.5 974.7 1202Q973.9 1201.5 972.8 1201.5Q971.7 1201.5 970.9 1202Q970.1 1202.5 969.7 1203.6Q969.2 1204.6 969.3 1206Q969.2 1207.3 969.7 1208.3Q970.1 1209.3 971 1209.9Q971.9 1210.4 973.1 1210.4Q974.3 1210.4 975.1 1209.9Q975.9 1209.4 976.4 1208.6L979.1 1209.9Q978.7 1211 977.8 1211.7Q976.9 1212.5 975.7 1213Q974.5 1213.4 973.1 1213.4ZM990.5 1213.1 985.6 1199H989.2L992.7 1209.7L991.5 1209.7L995.3 1199H998.3L1002.1 1209.7L1000.8 1209.7L1004.4 1199H1008L1003.1 1213.1H1000.1L996.2 1201.9H997.4L993.5 1213.1ZM1009.8 1213.1V1199H1013.3V1213.1ZM1009.8 1197.4V1193.7H1013.3V1197.4ZM1022.9 1213.3Q1020.5 1213.3 1019.1 1211.9Q1017.8 1210.6 1017.8 1208.2V1202H1015.4V1199H1015.6Q1016.7 1199 1017.3 1198.4Q1017.8 1197.9 1017.8 1196.8V1195.7H1021.2V1199H1024.5V1202H1021.2V1208Q1021.2 1208.8 1021.5 1209.3Q1021.7 1209.8 1022.3 1210Q1022.8 1210.3 1023.6 1210.3Q1023.8 1210.3 1024.1 1210.2Q1024.3 1210.2 1024.6 1210.2V1213.1Q1024.2 1213.2 1023.7 1213.2Q1023.2 1213.3 1022.9 1213.3ZM1027.1 1213.1V1193.4H1030.5V1201.8L1030.1 1201.3Q1030.6 1200 1031.7 1199.3Q1032.8 1198.7 1034.3 1198.7Q1035.9 1198.7 1037.1 1199.3Q1038.3 1200 1039 1201.2Q1039.7 1202.4 1039.7 1204V1213.1H1036.3V1204.8Q1036.3 1203.9 1035.9 1203.2Q1035.5 1202.5 1034.9 1202.2Q1034.3 1201.8 1033.4 1201.8Q1032.6 1201.8 1031.9 1202.2Q1031.3 1202.5 1030.9 1203.2Q1030.5 1203.9 1030.5 1204.8V1213.1ZM1047.5 1213.1V1193.7H1054.7Q1056.7 1193.7 1058.2 1194.4Q1059.7 1195.2 1060.6 1196.5Q1061.4 1197.9 1061.4 1199.9Q1061.4 1201.8 1060.5 1203.3Q1059.5 1204.7 1057.9 1205.3L1062.3 1213.1H1058.3L1053.6 1204.6L1055.9 1205.9H1051V1213.1ZM1051 1202.8H1054.7Q1055.7 1202.8 1056.4 1202.5Q1057.1 1202.1 1057.5 1201.4Q1057.9 1200.7 1057.9 1199.8Q1057.9 1198.9 1057.5 1198.3Q1057.1 1197.6 1056.4 1197.2Q1055.7 1196.8 1054.7 1196.8H1051ZM1074.2 1213.4Q1072.1 1213.4 1070.2 1212.7Q1068.4 1211.9 1067 1210.6Q1065.6 1209.2 1064.9 1207.4Q1064.1 1205.5 1064.1 1203.4Q1064.1 1201.3 1064.8 1199.4Q1065.6 1197.6 1067 1196.3Q1068.4 1194.9 1070.2 1194.2Q1072 1193.4 1074.2 1193.4Q1076.4 1193.4 1078.2 1194.2Q1080.1 1194.9 1081.4 1196.3Q1082.8 1197.6 1083.6 1199.4Q1084.3 1201.3 1084.3 1203.4Q1084.3 1205.5 1083.6 1207.4Q1082.8 1209.2 1081.4 1210.6Q1080 1211.9 1078.2 1212.7Q1076.3 1213.4 1074.2 1213.4ZM1074.2 1210.2Q1075.6 1210.2 1076.8 1209.7Q1078 1209.2 1078.9 1208.3Q1079.8 1207.4 1080.3 1206.1Q1080.8 1204.9 1080.8 1203.4Q1080.8 1201.9 1080.3 1200.7Q1079.8 1199.5 1078.9 1198.6Q1078 1197.6 1076.8 1197.1Q1075.6 1196.6 1074.2 1196.6Q1072.8 1196.6 1071.6 1197.1Q1070.4 1197.6 1069.5 1198.6Q1068.6 1199.5 1068.1 1200.7Q1067.6 1201.9 1067.6 1203.4Q1067.6 1204.9 1068.1 1206.1Q1068.6 1207.4 1069.5 1208.3Q1070.4 1209.2 1071.6 1209.7Q1072.8 1210.2 1074.2 1210.2ZM1097 1213.4Q1094.9 1213.4 1093 1212.7Q1091.2 1211.9 1089.8 1210.6Q1088.5 1209.2 1087.7 1207.4Q1086.9 1205.5 1086.9 1203.4Q1086.9 1201.3 1087.7 1199.4Q1088.4 1197.6 1089.8 1196.3Q1091.2 1194.9 1093 1194.2Q1094.9 1193.4 1097 1193.4Q1099.2 1193.4 1101 1194.2Q1102.9 1194.9 1104.3 1196.3Q1105.6 1197.6 1106.4 1199.4Q1107.2 1201.3 1107.2 1203.4Q1107.2 1205.5 1106.4 1207.4Q1105.6 1209.2 1104.2 1210.6Q1102.9 1211.9 1101 1212.7Q1099.2 1213.4 1097 1213.4ZM1097 1210.2Q1098.4 1210.2 1099.6 1209.7Q1100.8 1209.2 1101.7 1208.3Q1102.6 1207.4 1103.1 1206.1Q1103.6 1204.9 1103.6 1203.4Q1103.6 1201.9 1103.1 1200.7Q1102.6 1199.5 1101.7 1198.6Q1100.8 1197.6 1099.6 1197.1Q1098.4 1196.6 1097 1196.6Q1095.6 1196.6 1094.4 1197.1Q1093.2 1197.6 1092.3 1198.6Q1091.4 1199.5 1090.9 1200.7Q1090.4 1201.9 1090.4 1203.4Q1090.4 1204.9 1090.9 1206.1Q1091.4 1207.4 1092.3 1208.3Q1093.2 1209.2 1094.4 1209.7Q1095.6 1210.2 1097 1210.2ZM1121.8 1213.4Q1120 1213.4 1118.4 1212.7Q1116.9 1212.1 1115.7 1210.9Q1114.6 1209.6 1114.1 1208L1117 1206.7Q1117.7 1208.4 1119.1 1209.4Q1120.4 1210.3 1122 1210.3Q1123 1210.3 1123.7 1210Q1124.4 1209.7 1124.7 1209.2Q1125.1 1208.7 1125.1 1208Q1125.1 1207.1 1124.6 1206.5Q1124.1 1206 1123.1 1205.7L1119.4 1204.5Q1117.1 1203.8 1116 1202.4Q1114.8 1201 1114.8 1199.1Q1114.8 1197.4 1115.6 1196.1Q1116.4 1194.8 1117.9 1194.1Q1119.4 1193.4 1121.3 1193.4Q1123 1193.4 1124.5 1194Q1125.9 1194.6 1127 1195.7Q1128 1196.8 1128.6 1198.3L1125.6 1199.6Q1125.1 1198.1 1123.9 1197.3Q1122.8 1196.5 1121.3 1196.5Q1120.4 1196.5 1119.7 1196.8Q1119 1197.1 1118.7 1197.6Q1118.3 1198.2 1118.3 1198.9Q1118.3 1199.7 1118.8 1200.3Q1119.3 1200.9 1120.4 1201.3L1124 1202.4Q1126.3 1203.1 1127.4 1204.5Q1128.6 1205.8 1128.6 1207.7Q1128.6 1209.4 1127.7 1210.7Q1126.9 1212 1125.4 1212.7Q1123.9 1213.4 1121.8 1213.4ZM1137.9 1213.3Q1135.5 1213.3 1134.2 1211.9Q1132.9 1210.6 1132.9 1208.2V1202H1130.5V1199H1130.7Q1131.8 1199 1132.3 1198.4Q1132.9 1197.9 1132.9 1196.8V1195.7H1136.3V1199H1139.6V1202H1136.3V1208Q1136.3 1208.8 1136.6 1209.3Q1136.8 1209.8 1137.3 1210Q1137.9 1210.3 1138.7 1210.3Q1138.9 1210.3 1139.1 1210.2Q1139.4 1210.2 1139.6 1210.2V1213.1Q1139.3 1213.2 1138.8 1213.2Q1138.3 1213.3 1137.9 1213.3ZM1147.3 1213.4Q1145.6 1213.4 1144.4 1212.7Q1143.2 1212 1142.6 1210.7Q1141.9 1209.3 1141.9 1207.6V1199H1145.3V1207.3Q1145.3 1208.2 1145.7 1208.9Q1146 1209.6 1146.7 1209.9Q1147.4 1210.3 1148.2 1210.3Q1149 1210.3 1149.7 1209.9Q1150.3 1209.5 1150.7 1208.9Q1151.1 1208.2 1151.1 1207.3V1199H1154.5V1213.1H1151.2V1210.3L1151.5 1210.8Q1151 1212.1 1149.9 1212.8Q1148.8 1213.4 1147.3 1213.4ZM1164.2 1213.4Q1162.2 1213.4 1160.5 1212.4Q1158.9 1211.5 1158 1209.8Q1157.1 1208.1 1157.1 1206Q1157.1 1203.9 1158 1202.3Q1158.9 1200.6 1160.6 1199.6Q1162.2 1198.7 1164.2 1198.7Q1165.8 1198.7 1167.1 1199.3Q1168.3 1199.9 1169.1 1201.1L1168.5 1201.8V1193.4H1171.9V1213.1H1168.7V1210.4L1169.1 1211Q1168.3 1212.2 1167 1212.8Q1165.8 1213.4 1164.2 1213.4ZM1164.6 1210.3Q1165.7 1210.3 1166.6 1209.7Q1167.5 1209.2 1168 1208.2Q1168.5 1207.3 1168.5 1206Q1168.5 1204.8 1168 1203.8Q1167.5 1202.9 1166.6 1202.3Q1165.7 1201.8 1164.6 1201.8Q1163.4 1201.8 1162.5 1202.3Q1161.6 1202.9 1161.1 1203.8Q1160.6 1204.8 1160.6 1206Q1160.6 1207.3 1161.1 1208.2Q1161.6 1209.2 1162.5 1209.7Q1163.4 1210.3 1164.6 1210.3ZM1175.1 1213.1V1199H1178.5V1213.1ZM1175.1 1197.4V1193.7H1178.5V1197.4ZM1188.6 1213.4Q1186.5 1213.4 1184.8 1212.5Q1183.1 1211.5 1182.1 1209.8Q1181.1 1208.2 1181.1 1206Q1181.1 1203.9 1182.1 1202.2Q1183.1 1200.6 1184.8 1199.6Q1186.5 1198.7 1188.6 1198.7Q1190.7 1198.7 1192.3 1199.6Q1194 1200.6 1195 1202.2Q1196 1203.9 1196 1206Q1196 1208.2 1195 1209.8Q1194 1211.5 1192.3 1212.5Q1190.6 1213.4 1188.6 1213.4ZM1188.6 1210.3Q1189.7 1210.3 1190.6 1209.7Q1191.5 1209.2 1192 1208.2Q1192.5 1207.3 1192.5 1206Q1192.5 1204.8 1192 1203.8Q1191.5 1202.9 1190.6 1202.3Q1189.7 1201.8 1188.6 1201.8Q1187.4 1201.8 1186.5 1202.3Q1185.6 1202.9 1185.1 1203.8Q1184.6 1204.8 1184.6 1206Q1184.6 1207.3 1185.1 1208.2Q1185.6 1209.2 1186.5 1209.7Q1187.4 1210.3 1188.6 1210.3ZM1204 1213.4Q1201.7 1213.4 1200.1 1212.3Q1198.4 1211.2 1197.7 1209.4L1200.3 1208.2Q1200.9 1209.4 1201.8 1210.1Q1202.8 1210.7 1204 1210.7Q1204.9 1210.7 1205.5 1210.3Q1206 1209.9 1206 1209.2Q1206 1208.8 1205.8 1208.5Q1205.6 1208.3 1205.2 1208.1Q1204.8 1207.9 1204.4 1207.7L1202.1 1207.1Q1200.3 1206.6 1199.4 1205.5Q1198.4 1204.4 1198.4 1203Q1198.4 1201.7 1199.1 1200.7Q1199.8 1199.7 1200.9 1199.2Q1202.1 1198.7 1203.6 1198.7Q1205.6 1198.7 1207.2 1199.6Q1208.7 1200.6 1209.4 1202.3L1206.8 1203.5Q1206.4 1202.6 1205.6 1202Q1204.7 1201.4 1203.6 1201.4Q1202.8 1201.4 1202.3 1201.8Q1201.8 1202.2 1201.8 1202.8Q1201.8 1203.2 1202 1203.5Q1202.2 1203.8 1202.6 1204Q1203 1204.2 1203.4 1204.3L1205.7 1205Q1207.5 1205.5 1208.4 1206.6Q1209.3 1207.6 1209.3 1209.1Q1209.3 1210.4 1208.7 1211.4Q1208 1212.3 1206.8 1212.9Q1205.6 1213.4 1204 1213.4Z"/></g>';
+var marked = (svg) => svg.replace(/\n<\/svg>\n$/, () => `${MARK}
+</svg>
+`);
+
 // src/library.ts
 var MAIN = ["skin", "head", "eyes", "mouth", "fit"];
 var familyOf = (c) => c.family ?? c.name;
@@ -22583,7 +22590,10 @@ function lookOf(c, t) {
   return { bg: c.idea.backgrounds[t.bg], skin: c.idea.skins[t.skin], parts };
 }
 var number4 = (i2) => String(i2 + 1).padStart(5, "0");
-var art = (c, t, i2) => draw(c.master, lookOf(c, t), `${c.title} #${i2 + 1}`);
+var art = (c, t, i2) => {
+  const svg = draw(c.master, lookOf(c, t), `${c.title} #${i2 + 1}`);
+  return c.clean ? svg : marked(svg);
+};
 var metadata = (c, t, i2) => `${JSON.stringify({
   name: `${c.title} #${i2 + 1}`,
   description: `${c.title} #${i2 + 1}: ${GROUPS.filter((g) => t[g] !== "None").map((g) => t[g]).join(", ")}.`,
@@ -22600,9 +22610,9 @@ function rarity(library, traits) {
 // src/server.ts
 import { createHash as createHash3, randomBytes as randomBytes4, timingSafeEqual } from "node:crypto";
 import { createReadStream } from "node:fs";
-import { readdir as readdir3, readFile as readFile5, stat as stat2 } from "node:fs/promises";
+import { readdir as readdir3, readFile as readFile4, stat as stat2 } from "node:fs/promises";
 import { createServer } from "node:http";
-import { basename, join as join5 } from "node:path";
+import { basename, join as join4 } from "node:path";
 import { pipeline } from "node:stream/promises";
 
 // src/choices.ts
@@ -22617,7 +22627,11 @@ var acceptedSchema = external_exports.object({
   parts: external_exports.record(id, partSchema).default({}),
   tries: external_exports.record(id, external_exports.number()).default({}),
   /** The choices the finished set was made with. */
-  made: external_exports.string().nullable().default(null)
+  made: external_exports.string().nullable().default(null),
+  /** Tells this collection from others, once a code is used for it. */
+  set: external_exports.string().default(""),
+  /** The code that took the mark off, or 'ours' when we drew it. */
+  clean: external_exports.string().default("")
 });
 var choicesSchema = external_exports.object({
   title: nameSchema,
@@ -22632,7 +22646,7 @@ var choicesSchema = external_exports.object({
 });
 var explain = (error62) => error62 instanceof external_exports.ZodError ? error62.issues.slice(0, 12).map((i2) => `${i2.path.join(".") || "the object"}: ${i2.message}`) : [error62.message];
 var slug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-var collectionOf = (idea, { character: character2, parts }, choices) => idea && character2 ? { ...choices, master: character2, idea, parts: Object.values(parts).map((part2) => ({ part: part2 })) } : null;
+var collectionOf = (idea, { character: character2, parts, clean }, choices) => idea && character2 ? { ...choices, clean: !!clean, master: character2, idea, parts: Object.values(parts).map((part2) => ({ part: part2 })) } : null;
 var mark = (c) => JSON.stringify(c);
 var wishesSchema = external_exports.strictObject({
   approve: external_exports.boolean(),
@@ -22826,107 +22840,41 @@ var choose = (store, input2) => store.alone(async () => {
   if (changed.accepted) await store.saveAccepted(changed.accepted);
 });
 
-// src/member.ts
-import { chmod, mkdir as mkdir2, readFile as readFile2, rm as rm2 } from "node:fs/promises";
-import { homedir } from "node:os";
-import { join as join3 } from "node:path";
-
-// src/member-schema.ts
-var mixedSchema = external_exports.object({ rows: external_exports.array(external_exports.array(external_exports.number().int().min(0))), locked: external_exports.boolean() });
-
-// src/member.ts
-var accountSchema = external_exports.object({ token: external_exports.string() });
-var pendingSchema = external_exports.object({ code: external_exports.string(), secret: external_exports.string() });
-var nameSchema2 = external_exports.object({ name: external_exports.string().min(1) });
-var fileSchema = external_exports.union([accountSchema, pendingSchema]);
+// src/online.ts
 var DOWN = "ROO Studios does not answer right now. Try again in a few minutes.";
-var Locked = class extends Error {
-  constructor() {
-    super(`Sets of more than ${PREVIEW} pieces need the full version of Traitsmith. Everything in the project is saved.`);
+var mixedSchema = external_exports.object({ rows: external_exports.array(external_exports.array(external_exports.number().int().min(0))) });
+var SITE = "https://roostudios.net";
+var question = (r) => JSON.stringify({ recipe: r, mark: true });
+var online = (site = SITE) => async (c) => {
+  const r = recipe(c);
+  let answer2;
+  try {
+    answer2 = await fetch(`${site}/api/create/mix`, { method: "POST", headers: { "content-type": "application/json" }, body: question(r), signal: AbortSignal.timeout(12e4) });
+  } catch {
+    throw Error("ROO Studios cannot be reached. This step needs internet, so the command may need permission to go online.");
   }
+  const said = await answer2.json().catch(() => null);
+  if (!answer2.ok) throw Error(typeof said?.problem === "string" ? said.problem : DOWN);
+  const mixed2 = mixedSchema.safeParse(said);
+  if (!mixed2.success || mixed2.data.rows.length !== r.count) throw Error("Traitsmith needs an update.");
+  return unpack(r, mixed2.data.rows);
 };
-var Member = class {
-  #file;
-  site;
-  constructor({ home = join3(homedir(), ".traitsmith"), site = process.env.TRAITSMITH_SITE ?? "https://roostudios.net" } = {}) {
-    this.#file = join3(home, "account.json");
-    this.site = site;
+async function useCode(site, code, set2) {
+  let answer2;
+  try {
+    answer2 = await fetch(`${site}/api/create/clean`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ code, set: set2 }), signal: AbortSignal.timeout(15e3) });
+  } catch {
+    throw Error("ROO Studios cannot be reached. This step needs internet, so the command may need permission to go online.");
   }
-  /** The page that explains the full version. */
-  get about() {
-    return `${this.site}/#full`;
-  }
-  async #read() {
-    return readFile2(this.#file, "utf8").then((t) => fileSchema.parse(JSON.parse(t))).catch(() => null);
-  }
-  async #write(value) {
-    await mkdir2(join3(this.#file, ".."), { recursive: true, mode: 448 });
-    await save(this.#file, value);
-    await chmod(this.#file, 384).catch(() => {
-    });
-  }
-  async #ask(path, body2, wait3 = 15e3) {
-    let r;
-    try {
-      r = await fetch(`${this.site}/api/create/${path}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body2), signal: AbortSignal.timeout(wait3) });
-    } catch {
-      throw Error("ROO Studios cannot be reached. This step needs internet, so the command may need permission to go online.");
-    }
-    const said = await r.json().catch(() => null);
-    if (r.status >= 500 || r.status === 429) throw Error(typeof said?.problem === "string" ? said.problem : DOWN);
-    return { status: r.status, body: said };
-  }
-  /** The pieces, or only the first ones when this size needs the full version. */
-  async look(c) {
-    const r = recipe(c), mine = await this.#read();
-    const { status: status2, body: body2 } = await this.#ask("mix", { recipe: r, ...mine && "token" in mine ? { token: mine.token } : {} }, 12e4);
-    if (status2 !== 200) throw Error(body2?.problem ?? DOWN);
-    const said = mixedSchema.safeParse(body2);
-    if (!said.success || said.data.rows.length !== (said.data.locked ? PREVIEW : r.count)) throw Error("Traitsmith needs an update.");
-    return { traits: unpack(r, said.data.rows), locked: said.data.locked };
-  }
-  async mix(c) {
-    const { traits, locked } = await this.look(c);
-    if (locked) throw new Locked();
-    return traits;
-  }
-  /** The first time it gives a code. After the maker confirmed that on the site, the same call finishes it. */
-  async signIn() {
-    const old = await this.#read();
-    if (old && "token" in old) {
-      const { status: status2, body: body2 } = await this.#ask("account", { token: old.token });
-      if (status2 === 200) return { name: nameSchema2.parse(body2).name, code: "", url: "" };
-    }
-    if (old && "secret" in old) {
-      const { status: status2, body: body2 } = await this.#ask("signin-done", { secret: old.secret });
-      if (status2 === 200) {
-        const done = accountSchema.extend(nameSchema2.shape).safeParse(body2);
-        if (!done.success) return { name: "", ...this.#page(old.code) };
-        await this.#write({ token: done.data.token });
-        return { name: done.data.name, code: "", url: "" };
-      }
-    }
-    const asked = await this.#ask("signin", {});
-    if (asked.status === 404) throw Error(`The full version of Traitsmith opens soon. Designing a character and sets of up to ${PREVIEW} pieces already work, without signing in.`);
-    const { code, secret } = pendingSchema.parse(asked.body);
-    await this.#write({ code, secret });
-    return { name: "", ...this.#page(code) };
-  }
-  #page(code) {
-    return { code, url: `${this.about}/${code}` };
-  }
-  async signOut() {
-    const mine = await this.#read();
-    if (mine && "token" in mine) await this.#ask("signout", { token: mine.token }).catch(() => {
-    });
-    await rm2(this.#file, { force: true });
-  }
-};
+  if (answer2.ok) return;
+  const said = await answer2.json().catch(() => null);
+  throw Error(typeof said?.problem === "string" ? said.problem : DOWN);
+}
 
 // src/work.ts
 import { createHash as createHash2, randomBytes as randomBytes3 } from "node:crypto";
 import { createWriteStream } from "node:fs";
-import { readdir as readdir2, readFile as readFile4 } from "node:fs/promises";
+import { readdir as readdir2, readFile as readFile3 } from "node:fs/promises";
 import { finished } from "node:stream/promises";
 
 // node_modules/fflate/esm/index.mjs
@@ -23872,27 +23820,27 @@ var mt = typeof queueMicrotask == "function" ? queueMicrotask : typeof setTimeou
 // src/make.ts
 var import_saxes = __toESM(require_saxes(), 1);
 import { createHash } from "node:crypto";
-import { mkdir as mkdir3, readFile as readFile3, rm as rm3, writeFile as writeFile2 } from "node:fs/promises";
-import { join as join4 } from "node:path";
-var TAGS = /* @__PURE__ */ new Set(["svg", "title", "g", "defs", "clipPath", "path", "rect"]);
+import { mkdir as mkdir2, readFile as readFile2, rm as rm2, writeFile as writeFile2 } from "node:fs/promises";
+import { join as join3 } from "node:path";
+var TAGS = /* @__PURE__ */ new Set(["svg", "title", "metadata", "g", "defs", "clipPath", "path", "rect"]);
 var SMALL = 148;
 var BATCH = 50;
 var key = async (svg) => createHash("sha256").update((await pixels(svg, SMALL)).data).digest("hex");
 async function make(out, c, traits, progress = () => {
 }) {
   const library = libraryOf(c);
-  await rm3(out, { recursive: true, force: true });
-  await Promise.all(["art", "metadata"].map((d) => mkdir3(join4(out, d), { recursive: true })));
+  await rm2(out, { recursive: true, force: true });
+  await Promise.all(["art", "metadata"].map((d) => mkdir2(join3(out, d), { recursive: true })));
   for (let from = 0; from < traits.length; from += BATCH) {
     await Promise.all(traits.slice(from, from + BATCH).flatMap((t, k) => {
       const i2 = from + k;
-      return [writeFile2(join4(out, "art", `${number4(i2)}.svg`), art(c, t, i2)), writeFile2(join4(out, "metadata", `${number4(i2)}.json`), metadata(c, t, i2))];
+      return [writeFile2(join3(out, "art", `${number4(i2)}.svg`), art(c, t, i2)), writeFile2(join3(out, "metadata", `${number4(i2)}.json`), metadata(c, t, i2))];
     }));
   }
-  await writeFile2(join4(out, "traits.csv"), rarity(library, traits));
+  await writeFile2(join3(out, "traits.csv"), rarity(library, traits));
   const first = traits.slice(0, 24).map((t, i2) => art(c, t, i2));
-  await writeFile2(join4(out, "sheet.png"), await sheet(first, 320, 6));
-  await writeFile2(join4(out, "round.png"), await sheet(first, 64, 6, true));
+  await writeFile2(join3(out, "sheet.png"), await sheet(first, 320, 6));
+  await writeFile2(join3(out, "round.png"), await sheet(first, 64, 6, true));
   return verify(out, c, traits, progress);
 }
 async function verify(out, c, traits, progress = () => {
@@ -23911,7 +23859,7 @@ async function verify(out, c, traits, progress = () => {
     const id2 = number4(i2);
     if (i2 % 100 === 0) progress(i2, traits.length);
     try {
-      const [svg, meta3] = await Promise.all([readFile3(join4(out, "art", `${id2}.svg`), "utf8"), readFile3(join4(out, "metadata", `${id2}.json`), "utf8")]);
+      const [svg, meta3] = await Promise.all([readFile2(join3(out, "art", `${id2}.svg`), "utf8"), readFile2(join3(out, "metadata", `${id2}.json`), "utf8")]);
       if (svg !== art(c, t, i2)) problems.push(`${id2}: the picture is not the one these traits give`);
       if (meta3 !== metadata(c, t, i2)) problems.push(`${id2}: the trait file does not match`);
       const xml = new import_saxes.SaxesParser(), ids = /* @__PURE__ */ new Set();
@@ -23979,7 +23927,7 @@ async function pack(store, more = {}) {
   const add = async (name, from) => {
     const entry = new ZipDeflate(name, { level: 6 });
     zip.add(entry);
-    entry.push(await readFile4(from), true);
+    entry.push(await readFile3(from), true);
     if (out.writableNeedDrain) await new Promise((done) => out.once("drain", done));
   };
   for (const d of ["art", "metadata"]) for (const f of await readdir2(store.at("set", d))) await add(`${d}/${f}`, store.at("set", d, f));
@@ -23997,13 +23945,6 @@ async function pack(store, more = {}) {
 }
 
 // src/server.ts
-var Seen = class extends Error {
-  traits;
-  constructor(traits) {
-    super();
-    this.traits = traits;
-  }
-};
 var OWN2 = {
   "page.js": "text/javascript",
   "page.css": "text/css",
@@ -24029,7 +23970,7 @@ async function body(q) {
     throw Error("That is not JSON");
   }
 }
-async function serve(dir, { page = join5(traitsmithHome, "page"), port = 0, idle = 0, member = new Member() } = {}) {
+async function serve(dir, { page = join4(traitsmithHome, "page"), port = 0, idle = 0, mix = online() } = {}) {
   const store = new Store(dir), key2 = randomBytes4(16).toString("hex");
   if (!await store.exists()) throw Error("There is no project in that folder");
   let job = { running: false, done: 0, of: 0, problems: [] }, idea = null, seen = Date.now();
@@ -24077,10 +24018,7 @@ async function serve(dir, { page = join5(traitsmithHome, "page"), port = 0, idle
         if (path === "make") {
           if (job.running) throw Error("The set is already being made");
           if (!(await store.accepted()).approved) throw Error("The maker has to approve the character first");
-          const mix = (c) => member.mix(c);
-          await mixed(store, await store.collection(), mix).catch((error62) => {
-            throw error62 instanceof Locked ? Error(`${error62.message} Ask about it in the chat.`) : error62;
-          });
+          await mixed(store, await store.collection(), mix);
           if (job.running) throw Error("The set is already being made");
           const mine = job = { running: true, done: 0, of: (await store.choices()).count, problems: [] };
           makeSet(store, "make", mix, (done) => {
@@ -24100,24 +24038,11 @@ async function serve(dir, { page = join5(traitsmithHome, "page"), port = 0, idle
       return say2(404, {});
     }
     if (q.method !== "GET") return say2(405, {});
-    if (path === "") return send(200, (await readFile5(join5(page, "index.html"), "utf8")).replace("{{key}}", key2), "text/html; charset=utf-8");
-    if (Object.hasOwn(OWN2, path)) return send(200, await readFile5(join5(page, path)), OWN2[path]);
+    if (path === "") return send(200, (await readFile4(join4(page, "index.html"), "utf8")).replace("{{key}}", key2), "text/html; charset=utf-8");
+    if (Object.hasOwn(OWN2, path)) return send(200, await readFile4(join4(page, path)), OWN2[path]);
     if (path === "mix") {
       try {
-        const c = await store.collection();
-        let locked = false;
-        const traits = await mixed(store, c, async (c2) => {
-          const seen2 = await member.look(c2);
-          if (seen2.locked) {
-            locked = true;
-            throw new Seen(seen2.traits);
-          }
-          return seen2.traits;
-        }).catch((error62) => {
-          if (error62 instanceof Seen) return error62.traits;
-          throw error62;
-        });
-        return say2(200, { traits, locked });
+        return say2(200, { traits: await mixed(store, await store.collection(), mix) });
       } catch (error62) {
         return say2(400, { problems: explain(error62) });
       }
@@ -24125,7 +24050,7 @@ async function serve(dir, { page = join5(traitsmithHome, "page"), port = 0, idle
     if (path === "state") return say2(200, await state());
     const picture = /^concepts\/([\w-]+\.(?:png|jpe?g))$/.exec(path)?.[1];
     if (picture) {
-      const data = await readFile5(store.at("concepts", picture)).catch(() => null), type = data && kind(data);
+      const data = await readFile4(store.at("concepts", picture)).catch(() => null), type = data && kind(data);
       return type ? send(200, data, type) : say2(404, {});
     }
     if (path === "download") {
@@ -24164,7 +24089,7 @@ async function serve(dir, { page = join5(traitsmithHome, "page"), port = 0, idle
 
 // src/cli.ts
 var TRIES = 3;
-var COMMANDS = ["new", "status", "grid", "character", "choose", "part", "view", "make", "verify", "pack", "signin", "signout"];
+var COMMANDS = ["new", "status", "grid", "character", "choose", "part", "view", "make", "verify", "pack", "clean"];
 var good = (next, more = {}) => ({ ok: true, problems: [], next, ...more });
 var bad = (problems, next, more = {}) => ({ ok: false, problems, next, ...more });
 async function status(store) {
@@ -24191,7 +24116,7 @@ async function showCharacter(store, master, idea) {
   return files;
 }
 async function places(store) {
-  const bare = await readFile6(store.at("pictures", "bare.png"));
+  const bare = await readFile5(store.at("pictures", "bare.png"));
   return Promise.all(Object.entries((await store.accepted()).character.zones).map(async ([group, zone2]) => {
     const file2 = store.at("pictures", `place-${group}.png`);
     await writeFile3(file2, await grid(bare, zone2));
@@ -24254,19 +24179,9 @@ async function part(store, file2) {
   if (problems.length) return bad(problems, tries < TRIES ? again : `That was the third try. Tell the maker, or write {"redo":"${id2}"} to choice.json and run choose with choice.json if they want it again.`, { pictures: [picture] });
   return good("Open the picture. If the part looks wrong or does not match the character, correct it and run part again. If not, draw the next one.", { pictures: [picture, store.at("pictures", "bare.png")] });
 }
-async function signIn(member) {
-  const { name, code, url: url2 } = await member.signIn();
-  if (name) return good(`The full version is ready on this computer, for ${name}. Go on with the project where it was.`);
-  return good(`Give the maker the address. The page must show the code ${code}. When they say it is done, run signin again.`, { url: url2 });
-}
-async function command(args, progress, member = new Member()) {
+async function command(args, progress, mix = online(process.env.TRAITSMITH_SITE), site = process.env.TRAITSMITH_SITE ?? SITE) {
   const [name, folder, ...rest] = args;
   try {
-    if (name === "signin") return await signIn(member);
-    if (name === "signout") {
-      await member.signOut();
-      return good("This computer is signed out. Finished collections stay.");
-    }
     if (!folder) return bad([`Use: ${COMMANDS.join(", ")}, each with the project folder`], "Run status with the project folder.");
     const store = new Store(folder);
     if (name === "new") {
@@ -24276,7 +24191,7 @@ async function command(args, progress, member = new Member()) {
     if (name === "status") return await status(store);
     if (!await store.exists()) return bad(["There is no project in that folder"], "Run new first.");
     if (name === "grid") {
-      const picture = await readFile6(await store.inside(rest[0] ?? "")), scale = external_exports.coerce.number().min(0.6).max(1).parse(rest[1] ?? 1);
+      const picture = await readFile5(await store.inside(rest[0] ?? "")), scale = external_exports.coerce.number().min(0.6).max(1).parse(rest[1] ?? 1);
       const files = [store.at("pictures", "concept.png"), store.at("pictures", "concept-grid.png")], fitted = await placed(picture, scale);
       await writeFile3(files[0], fitted);
       await writeFile3(files[1], await grid(fitted));
@@ -24297,20 +24212,29 @@ async function command(args, progress, member = new Member()) {
       return good((await status(store)).next);
     }
     if (name === "make" || name === "verify") {
-      let outcome;
-      try {
-        outcome = await makeSet(store, name, (c) => member.mix(c), progress);
-      } catch (error62) {
-        if (!(error62 instanceof Locked)) throw error62;
-        return bad([error62.message], `Ask the maker whether they already have the full version. If so, run signin. If not, say that the address explains it, or offer to make ${PREVIEW} pieces.`, { url: member.about });
-      }
+      const outcome = await makeSet(store, name, mix, progress);
       return outcome.ok ? good("Open set/sheet.png and look at the pieces. Show it to the maker, then run pack.", { pictures: [store.at("set", "sheet.png"), store.at("set", "round.png")] }) : bad(outcome.problems.slice(0, 20), "Correct what is named here and run make again.");
     }
     if (name === "view") {
-      const { url: url2 } = await serve(folder, { idle: 15 * 6e4, member });
+      const { url: url2 } = await serve(folder, { idle: 15 * 6e4, mix });
       return good("Give the maker this address and keep this command running. The page follows the project by itself.", { url: url2 });
     }
-    if (name === "pack") return good("Tell the maker where the zip is.", { file: await pack(store) });
+    if (name === "clean") {
+      if (!rest[0]) return good("Tell the maker that this page has the licence without the mark, for $99 or more. It gives them a code for this one collection. Then run clean with the folder and that code.", { url: `${site}/#clean` });
+      const set2 = await store.alone(async () => {
+        const a = await store.accepted(), set3 = a.set || randomUUID();
+        if (!a.set) await store.saveAccepted({ ...a, set: set3 });
+        return set3;
+      });
+      await useCode(site, rest[0], set2);
+      await store.alone(async () => store.saveAccepted({ ...await store.accepted(), clean: rest[0] }));
+      return good("The mark is off for this collection. Run make, which gives the same pieces without it, and then pack.");
+    }
+    if (name === "pack") {
+      const file2 = await pack(store);
+      if ((await store.accepted()).clean) return good("Tell the maker where the zip is.", { file: file2 });
+      return good('Tell the maker where the zip is. Then remind them once, in two friendly sentences: they may use and sell this art for free if they keep the mark "Made with ROO Studios" on it, or have it without the mark for $99 or more. Give them the address. They decide.', { file: file2, url: `${site}/#clean` });
+    }
     return bad([`There is no command "${name}"`], `Use one of ${COMMANDS.join(", ")}.`);
   } catch (error62) {
     return bad(explain(error62), "Correct this and run the same command again.");

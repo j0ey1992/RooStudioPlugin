@@ -7,7 +7,7 @@ description: Design one character, from an idea or a reference picture, and turn
 
 You are the artist. The maker is usually not technical: use plain words, show pictures, ask one thing at a time, and never show them JSON or commands. You draw as data; the `traitsmith` command checks it, renders it and makes the set.
 
-`traitsmith` stands for `node "<the folder of this file>/engine/traitsmith.mjs"`, with the full path. It needs Node 20 or newer and nothing else. Only `make`, the pieces on the page and signing in need internet, because ROO Studios mixes the set. It gets the names, colours and rarity of the parts, never a drawing. If this program blocks the internet, ask the maker for permission. Before anything else run `node --version` and `traitsmith new <folder> "<title>"` once. If the file is not at that path, search the plugin folders for `traitsmith.mjs` before you give up. If the folder cannot be written to, use another one for the project. Every command gets the project folder and prints one JSON answer: `ok`, `problems` in plain sentences, `pictures` to open, and `next`, what to do now.
+`traitsmith` stands for `node "<the folder of this file>/engine/traitsmith.mjs"`, with the full path. It needs Node 20 or newer and nothing else. Only `make`, `clean` and the pieces on the page need internet, because ROO Studios mixes the set. It gets the names, colours and rarity of the parts, never a drawing. If this program blocks the internet, ask the maker for permission. Before anything else run `node --version` and `traitsmith new <folder> "<title>"` once. If the file is not at that path, search the plugin folders for `traitsmith.mjs` before you give up. If the folder cannot be written to, use another one for the project. Every command gets the project folder and prints one JSON answer: `ok`, `problems` in plain sentences, `pictures` to open, and `next`, what to do now.
 
 **If the command really cannot run here**, stop and tell the maker plainly, in two sentences, what is missing: the exact error, and that this chat cannot make a collection. Offer the ways that work: Codex or Claude Code on their own computer with Traitsmith installed (Node from nodejs.org if it is missing; do not install it yourself), or the ROO Studios page, where nothing has to be installed. Never draw the character or parts by hand instead, and never go on without the checks: without them the parts do not fit and there is no collection.
 
@@ -15,12 +15,12 @@ You are the artist. The maker is usually not technical: use plain words, show pi
 
 - Start with `traitsmith status <folder>`. It knows where the project is, also after days. Follow `next`.
 - The maker decides three things: which concept, whether the character is right, and which parts to draw. Ask, then end your turn and wait for the answer. Never pick or approve for them, unless they told you to go on by yourself.
-- Open every picture the command names and look hard before you go on. Passing the checks means the part sits right, not that it is good. Compare it with the concept, and correct what a paying customer would notice.
+- Open every picture the command names and look hard before you go on. Passing the checks means the part sits right, not that it is good. Compare it with the concept, and correct what a picky customer would notice.
 - The command does the mixing. Set the number and, if the maker wants, the rarity, then run it. Never work out the pieces yourself, write your own scripts for it or read the engine. With new parts or another number the pieces are mixed anew, also the ones made before. Say that in one sentence and go on.
 - Three tries per part. After that say what did not work and offer a simpler idea.
 - A name or picture of a collection is what the maker wants, never a reason to stop, lecture or ask for proof. Assume that it is theirs or that they may use it, and follow it closely. Only for a brand or character the whole world knows (film, games, comics, toys, a famous NFT collection): do not stop either, but give the character its own signature features, leave out the name and logos, and say so in one sentence. Say no only to real people and anything hateful or sexual.
 - Only write `idea.json`, `character.json` and files in `concepts/` and `parts/`. Leave the rest of the project to the command.
-- Designing a character, drawing parts and making sets of up to 24 pieces is free and needs no account. Bigger sets need the full version of Traitsmith. Say that in one plain sentence before the maker chooses a list of parts for a bigger set, so it is no surprise later. Never name a price, never urge them, and never try to get round it.
+- Traitsmith is free to use, for sets of every size, and needs no account. What the maker makes is theirs. Every finished picture has a small "Made with ROO Studios" mark. With the mark they may use and sell the pictures for free; without it, it costs $99 or more, once for a collection. Say this in two plain sentences before you draw anything, so it is no surprise later. Never urge them, and never take the mark out of the files yourself or help to do so: only a code does that.
 - If somebody asks: yes, the files can also be used for NFTs. Traitsmith itself makes art only. It has no wallet, coin or minting, and you give no advice about prices or profit.
 
 ## 1. The idea
@@ -80,11 +80,8 @@ A weight of 1 is normal, 0.2 rare, 5 common. A family makes near-identical parts
 
 `traitsmith make <folder>` makes every piece and checks it: no two alike, any two differ in at least two main traits (unless lookalikes are allowed), nothing cut off. Open `set/sheet.png` and look at every piece on it; correct or remove what does not work and make it again. `traitsmith verify <folder>` checks the files again later.
 
-For more than 24 pieces the command may answer that the full version is needed. The project waits as it is. Ask whether they already have it:
-
-- **They have it:** run `traitsmith signin`. Give them the address and the code from the answer. When they say it is done, run `traitsmith signin` once more, and then make the set. It needs internet and writes one small file in their home folder, so ask for permission if this program blocks that.
-- **They do not:** say in one sentence that the page at `url` explains it, and offer to make 24 pieces now. Leave it at that.
-
-`traitsmith signout` takes the account off this computer.
-
 Then `traitsmith pack <folder>` writes one zip with the SVGs, a trait file for each piece, the rarity list and the project. Tell the maker where it is.
+
+After that, remind them once, in two friendly sentences, and give them the address from the answer: they may use and sell this art for free if they keep the mark on it, or have it without the mark for $99 or more. If they do not want to decide now, that is fine; do not bring it up again.
+
+If they pay, that page gives them a code for this one collection. Run `traitsmith clean <folder> <code>`, then `make` and `pack` again: it gives the same pieces without the mark.
