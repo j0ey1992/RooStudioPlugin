@@ -1,0 +1,14 @@
+{
+  "name": "loadednft",
+  "description": "Tools from ROO Studios",
+  "owner": {
+    "name": "ROO Studios"
+  },
+  "plugins": [
+    {
+      "name": "traitsmith",
+      "description": "Design one character, from an idea or a reference picture, and turn it into a collection of up to 10,000 unique vector pictures.",
+      "source": "./plugins/traitsmith"
+    }
+  ]
+}

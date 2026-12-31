@@ -1,0 +1,51 @@
+{
+  "character": "a jaded pickle: head and body are one thick, slightly bent gherkin turned three-quarters right, warty skin with bumps of many sizes, faded stripes, a dry stem stub. Heavy half-shut eyes with bags, a wide flat unimpressed mouth low on the face. The lower third wears a plain worn T-shirt with round shoulders. New design: no hair, no unibrow, no human teeth, no nose",
+  "style": "hand-inked underground comic and skate sticker look: confident black brush outlines that swell and taper, fine wrinkle lines and a few short ink strokes for shading, flat slightly muted vintage colours, two shadow tones, dry adult humour, not cute, not childlike. Plain dusty flat background",
+  "skins": {
+    "Dill": {
+      "base": "#7f9f45",
+      "dark": "#556f2c",
+      "light": "#a9c46a",
+      "muzzle": "#c9d79a",
+      "accent": "#3f5524"
+    },
+    "Mustard": {
+      "base": "#c9a63c",
+      "dark": "#94762a",
+      "light": "#e3c869",
+      "muzzle": "#f0e0a4",
+      "accent": "#6e561d"
+    },
+    "Beetroot": {
+      "base": "#a8476f",
+      "dark": "#77304e",
+      "light": "#cc7598",
+      "muzzle": "#e6b3c6",
+      "accent": "#561f37"
+    },
+    "Black Garlic": {
+      "base": "#55525f",
+      "dark": "#393643",
+      "light": "#7a7686",
+      "muzzle": "#aaa6b3",
+      "accent": "#26242e"
+    }
+  },
+  "backgrounds": {
+    "Dusty Teal": "#8fc4bd",
+    "Old Peach": "#eeb48f",
+    "Faded Sky": "#a5c4e0",
+    "Newsprint": "#efe6d2",
+    "Washed Lilac": "#b7a6d9"
+  },
+  "redraw": {
+    "scale": 0.86,
+    "note": "- Leave out the brown stem completely. The top of the head is a closed, bumpy, rounded outline there; the stem is a separate part.\n- The pickle is one form. Draw the whole gherkin in body, with its stripes, bumps, wrinkles and shadow, going straight down to the bottom edge under the clothes. Leave face empty: []. The jumper in fit is drawn over it, so its collar wraps in front of the pickle; put the dark inside of the collar in behind only if it shows. Other clothes will replace the jumper, so the gherkin must be complete under it.\n- The jumper is wide and reaches the bottom edge, as in the concept: rib collar, a few ink folds.\n- This is an inked comic look. Draw wrinkles, folds and pen strokes as thin filled shapes that swell and taper to a point, not as even lines. The outer outline is a strong 10, bumps along the edge push the outline out.\n- Keep the slouch, the bumps of many sizes, each with a small shadow and highlight, the wavy pale stripes in skin.light, one large shadow side in skin.dark clipped to the gherkin.\n- Eyes: heavy lids with folds and bags belong to eyes, in skin words. Whites are a warm off-white, small black pupils looking sideways to the viewer. Mouth: long flat line with the smallest smirk.\n- 110 to 180 shapes is right here."
+  },
+  "own": {
+    "head": null,
+    "fit": "Old Red Jumper",
+    "eyes": "Side-Eye",
+    "mouth": "Flatline"
+  }
+}

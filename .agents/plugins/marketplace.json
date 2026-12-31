@@ -1,0 +1,20 @@
+{
+  "name": "loadednft",
+  "interface": {
+    "displayName": "ROO Studios"
+  },
+  "plugins": [
+    {
+      "name": "traitsmith",
+      "source": {
+        "source": "local",
+        "path": "./plugins/traitsmith"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Design"
+    }
+  ]
+}
