@@ -26,6 +26,8 @@ Open Codex or Claude Code in a new, empty folder and say:
 
 Your assistant shows you pictures and asks what you like. Start with 24 pieces: every part uses some of your plan.
 
+When the collection is finished, say "make me a website for it": you get a page about your collection, with drawings that stay sharp at every size, in a folder you can put online yourself.
+
 ## Free
 
 Traitsmith is free, for sets of up to 10,000 pieces, and you don't need an account. Drawing uses your own Codex or Claude plan.

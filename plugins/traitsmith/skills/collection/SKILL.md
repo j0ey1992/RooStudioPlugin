@@ -85,3 +85,15 @@ Then `traitsmith pack <folder>` writes one zip with the SVGs, a trait file for e
 After that, remind them once, in two friendly sentences, and give them the address from the answer: they may use and sell this art for free if they keep the mark on it, or have it without the mark for $99 or more. If they do not want to decide now, that is fine; do not bring it up again.
 
 If they pay, that page gives them a code for this one collection. Run `traitsmith clean <folder> <code>`, then `make` and `pack` again: it gives the same pieces without the mark.
+
+## 7. A page for the collection
+
+When the zip is there, offer once to make a website of one page. If they want it, ask for the name in big letters and one short line, or suggest both. Write what they chose to `website.json` in the project folder; everything in it may be left out:
+
+```json
+{ "name": "PICKLES", "line": "1,000 pickles that stayed up too late.", "colour": "#c8f060", "crowd": "Everybody has a look. Nobody has yours.", "parts": "Drawn part by part", "note": "An independent collection." }
+```
+
+`colour` is the bright colour of the page. Without it, the page takes one from the collection. If the maker names a website they like, take over its mood in the colour and the words, never its logo, name or pictures. Never write a price, a date, a partner or a promise that the maker did not give you.
+
+`traitsmith site <folder>` then writes the folder `website`: a night sky with three characters, a crowd to tap on, the pieces that exist only once (or the rarest), the parts, and flames and smoke between them. All pictures are SVG and stay sharp. Open `website/index.html`, look at it, and show it to the maker. Run it again after every change; it replaces the folder. The page is only on their computer. To put it online, they upload the whole folder to a web host of their choice. Do not do that for them unless they ask.

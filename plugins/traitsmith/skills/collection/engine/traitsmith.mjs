@@ -1943,7 +1943,7 @@ var require_saxes = __commonJS({
 
 // src/cli.ts
 import { randomUUID } from "node:crypto";
-import { readFile as readFile5, writeFile as writeFile3 } from "node:fs/promises";
+import { readFile as readFile6, writeFile as writeFile4 } from "node:fs/promises";
 
 // node_modules/zod/v4/classic/external.js
 var external_exports = {};
@@ -7562,12 +7562,12 @@ function az_default() {
 }
 
 // node_modules/zod/v4/locales/be.js
-function getBelarusianPlural(count, one, few, many) {
+function getBelarusianPlural(count, one, few, many2) {
   const absCount = Math.abs(count);
   const lastDigit = absCount % 10;
   const lastTwoDigits = absCount % 100;
   if (lastTwoDigits >= 11 && lastTwoDigits <= 19) {
-    return many;
+    return many2;
   }
   if (lastDigit === 1) {
     return one;
@@ -7575,7 +7575,7 @@ function getBelarusianPlural(count, one, few, many) {
   if (lastDigit >= 2 && lastDigit <= 4) {
     return few;
   }
-  return many;
+  return many2;
 }
 var error3 = () => {
   const Sizable = {
@@ -10210,8 +10210,8 @@ function hu_default() {
 }
 
 // node_modules/zod/v4/locales/hy.js
-function getArmenianPlural(count, one, many) {
-  return Math.abs(count) === 1 ? one : many;
+function getArmenianPlural(count, one, many2) {
+  return Math.abs(count) === 1 ? one : many2;
 }
 function withDefiniteArticle(word2) {
   if (!word2)
@@ -12949,12 +12949,12 @@ function ro_default() {
 }
 
 // node_modules/zod/v4/locales/ru.js
-function getRussianPlural(count, one, few, many) {
+function getRussianPlural(count, one, few, many2) {
   const absCount = Math.abs(count);
   const lastDigit = absCount % 10;
   const lastTwoDigits = absCount % 100;
   if (lastTwoDigits >= 11 && lastTwoDigits <= 19) {
-    return many;
+    return many2;
   }
   if (lastDigit === 1) {
     return one;
@@ -12962,7 +12962,7 @@ function getRussianPlural(count, one, few, many) {
   if (lastDigit >= 2 && lastDigit <= 4) {
     return few;
   }
-  return many;
+  return many2;
 }
 var error46 = () => {
   const Sizable = {
@@ -22373,13 +22373,13 @@ var label = (n, x2, y) => {
   return `<g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#fff" stroke-width="7">${d}</g><g stroke="#a000a0" stroke-width="2.6">${d}</g></g>`;
 };
 function grid(picture, zone2) {
-  let lines = "", words = "";
+  let lines = "", words2 = "";
   for (let k = 0; k < SIZE; k += 100) {
     lines += `M${k} 0V${SIZE}M0 ${k}H${SIZE}`;
-    words += label(k, k + 6, 7) + label(k, k + 6, SIZE - 22) + label(k, 6, k + 7) + label(k, SIZE - 52, k + 7);
+    words2 += label(k, k + 6, 7) + label(k, k + 6, SIZE - 22) + label(k, 6, k + 7) + label(k, SIZE - 52, k + 7);
   }
   const box2 = zone2 ? `<rect x="${zone2[0]}" y="${zone2[1]}" width="${zone2[2]}" height="${zone2[3]}" fill="none" stroke="#00a040" stroke-width="6"/>` : "";
-  return png(canvas(`${image(picture, 0, 0, SIZE)}<path d="${lines}" fill="none" stroke="#ff00ff" stroke-opacity=".6" stroke-width="1.5"/>${words}${box2}`), SIZE);
+  return png(canvas(`${image(picture, 0, 0, SIZE)}<path d="${lines}" fill="none" stroke="#ff00ff" stroke-opacity=".6" stroke-width="1.5"/>${words2}${box2}`), SIZE);
 }
 async function placed(picture, scale) {
   const size = Math.round(SIZE * scale), { data } = await pixels(canvas(image(picture, 0, 0, SIZE)), SIZE), at = (4 * SIZE + 4) * 4;
@@ -24087,9 +24087,116 @@ async function serve(dir, { page = join4(traitsmithHome, "page"), port = 0, idle
   return { url: `http://127.0.0.1:${server.address().port}/`, close };
 }
 
+// src/webpage.ts
+import { existsSync as existsSync2 } from "node:fs";
+import { cp, mkdir as mkdir3, readdir as readdir4, readFile as readFile5, rm as rm3, writeFile as writeFile3 } from "node:fs/promises";
+import { join as join5 } from "node:path";
+var words = (max) => external_exports.string().trim().min(1).max(max).optional();
+var wordsSchema = external_exports.strictObject({
+  name: words(24),
+  line: words(90),
+  /** The bright colour of the page. */
+  colour: colourSchema.optional(),
+  crowd: words(60),
+  parts: words(60),
+  /** The last line, for example that it is fan made. */
+  note: words(240)
+});
+var OURS = "<!-- made by traitsmith site -->";
+var CROWD = 24;
+var FEW = 25;
+var escape2 = (text) => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+var rgb = (hex4) => [1, 3, 5].map((i2) => parseInt(hex4.slice(i2, i2 + 2), 16));
+var light = (hex4) => rgb(hex4).map((v) => v / 255).map((v) => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4).reduce((sum, v, i2) => sum + v * [0.2126, 0.7152, 0.0722][i2], 0);
+var bright = (hex4) => (light(hex4) + 0.05) / (light("#10131c") + 0.05) >= 6;
+var strong = (hex4) => Math.max(...rgb(hex4)) - Math.min(...rgb(hex4));
+var darker = (hex4, by) => "#" + rgb(hex4).map((v) => Math.round(v * by).toString(16).padStart(2, "0")).join("");
+var short = (title) => {
+  const first = title.split(/\s*[—–•|:]\s*/)[0] || title;
+  return first.length <= 24 ? first : first.slice(0, 25).replace(/\s+\S*$/, "").slice(0, 24);
+};
+var many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+async function website(store, mix) {
+  if (!await isMade(store)) throw Error("The set is not made yet, or something changed since. Make it first.");
+  const c = await store.collection(), traits = await mixed(store, c, mix), out = store.at("website");
+  const said = wordsSchema.parse(await readJson(store.at("website.json")).catch((error62) => {
+    if (error62.code === "ENOENT") return {};
+    throw error62;
+  }));
+  if (said.colour && !bright(said.colour)) throw Error("Choose a lighter colour for the page: dark letters stand on it");
+  const there = await readdir4(out).catch(() => null);
+  if (there?.length && !(await readFile5(join5(out, "index.html"), "utf8").catch(() => "")).includes(OURS)) throw Error('The folder "website" holds something that Traitsmith did not make. Move it away first.');
+  const count = /* @__PURE__ */ new Map(), key2 = (g, t) => `${g}:${t[g]}`;
+  for (const t of traits) for (const g of GROUPS) count.set(key2(g, t), (count.get(key2(g, t)) ?? 0) + 1);
+  const plain = new Set(DRAWN.flatMap((g) => ownOf(c.idea, g).map((o) => `${g}:${o.name}`)));
+  const once = traits.flatMap((t, i2) => {
+    const g = DRAWN.find((g2) => count.get(key2(g2, t)) === 1 && !plain.has(key2(g2, t)));
+    return g ? [{ i: i2, name: t[g] }] : [];
+  });
+  const singles = once.length >= 3 && once.length <= 60 && traits.length >= 100;
+  const rarest = () => traits.map((t, i2) => ({ i: i2, score: GROUPS.reduce((sum, g) => sum + Math.log(count.get(key2(g, t))), 0) })).sort((a, b) => a.score - b.score || a.i - b.i).slice(0, Math.min(12, traits.length)).map(({ i: i2 }) => ({ i: i2, name: `#${i2 + 1}` }));
+  const few = singles ? once.slice(0, FEW) : rarest(), special = new Set(few.map((f) => f.i));
+  const rest = traits.map((_, i2) => i2).filter((i2) => !special.has(i2)), pool = rest.length >= 8 ? rest : traits.map((_, i2) => i2);
+  const size = Math.min(CROWD, Math.floor(pool.length / 8) * 8 || pool.length), crowd = Array.from({ length: size }, (_, k) => pool[Math.floor(k * pool.length / size)]);
+  const made = /* @__PURE__ */ new Map();
+  const piece = (i2, name2 = `#${i2 + 1}`) => {
+    const t = traits[i2], f = `piece-${i2 + 1}`, wears = ["skin", ...DRAWN].filter((g) => t[g] !== "None").map((g) => `${LABELS[g]}: ${t[g]}.`).join(" ");
+    made.set(i2, { f, name: name2, made: wears, bg: c.idea.backgrounds[t.bg] });
+    return made.get(i2);
+  };
+  const CROWDED = crowd.map((i2) => piece(i2)), ONE = few.map(({ i: i2, name: name2 }) => piece(i2, name2));
+  const LEADS = [...ONE, ...CROWDED].filter((o, i2, all) => all.findIndex((x2) => x2.f === o.f) === i2).slice(0, 9);
+  const shown = /* @__PURE__ */ new Set();
+  const rare = ["fit", "mouth", "eyes", "head"].flatMap((g) => {
+    const [best] = [...count].filter(([k, n2]) => k.startsWith(`${g}:`) && !plain.has(k) && !(singles && n2 === 1)).sort((a, b) => a[1] - b[1]);
+    if (!best) return [];
+    const name2 = best[0].slice(g.length + 1), fresh = traits.findIndex((t, i2) => t[g] === name2 && !special.has(i2) && !shown.has(i2)), at = fresh < 0 ? traits.findIndex((t) => t[g] === name2) : fresh;
+    shown.add(at);
+    return [`<figure><img src="art/${(made.get(at) ?? piece(at)).f}.svg" width="${SIZE}" height="${SIZE}" alt="${escape2(name2)}" loading="lazy"><figcaption><b>${(best[1] / traits.length * 100).toFixed(1)}%</b>${escape2(name2)}, ${LABELS[g].toLowerCase()}</figcaption></figure>`];
+  });
+  const colours = [...Object.values(c.idea.backgrounds), ...Object.values(c.idea.skins).flatMap((s) => [s.light, s.base])].filter(bright).sort((a, b) => strong(b) - strong(a));
+  const band = said.colour ?? colours[0] ?? "#4cdbff", name = said.name ?? short(c.title), longest = Math.max(...name.split(/\s+/).map((w) => w.length), 3);
+  const kinds = (g) => new Set(traits.map((t) => t[g]).filter((n2) => n2 !== "None")).size, n = traits.length.toLocaleString("en");
+  const list = [many(kinds("head"), "kind of hair and hats", "kinds of hair and hats"), many(kinds("eyes"), "pair of eyes", "pairs of eyes"), many(kinds("mouth"), "mouth"), many(kinds("fit"), "outfit")];
+  const fill = {
+    title: escape2(c.title),
+    name: escape2(name),
+    line: escape2(said.line ?? `${n} characters, and no two are the same.`),
+    band,
+    band2: darker(band, 0.88),
+    band3: darker(band, 0.74),
+    one: ONE[0].bg,
+    size: Math.min(20, 88 / (name.length * 0.7)).toFixed(1),
+    small: Math.min(27, 88 / (longest * 0.72)).toFixed(1),
+    see: singles ? `See the ${few.length} one-of-ones` : `See the ${few.length} rarest`,
+    few: singles ? `${few.length} exist only once` : `The ${few.length} rarest`,
+    why: singles ? "Each has something that nobody else in the collection has." : "Their mix of parts is the hardest to find in the collection.",
+    crowd: escape2(said.crowd ?? "Everybody has a look. Nobody has yours."),
+    parts: escape2(said.parts ?? "Drawn part by part"),
+    counts: `${list.slice(0, -1).join(", ")} and ${list.at(-1)}, in ${many(kinds("skin"), "colour")}.${rare.length ? singles ? " Apart from the one-of-ones, these are the rarest of each." : " These are the rarest of each." : ""}`,
+    rare: rare.join(""),
+    foot: `<p>${escape2(c.title)}${c.clean ? "" : '. <a href="https://roostudios.net">Made with ROO Studios</a>'}</p>${said.note ? `<p>${escape2(said.note)}</p>` : ""}`,
+    data: JSON.stringify({ ONE, CROWD: CROWDED, LEADS }).replaceAll("<", "\\u003c")
+  };
+  const page = [join5(traitsmithHome, "page"), join5(traitsmithHome, "../page")].find((p) => existsSync2(join5(p, "website.html")));
+  const html = (await readFile5(join5(page, "website.html"), "utf8")).replace("<!doctype html>", () => `<!doctype html>
+${OURS}`).replace(/\{\{(\w+)\}\}/g, (_, k) => fill[k]);
+  await rm3(out, { recursive: true, force: true });
+  await mkdir3(join5(out, "art"), { recursive: true });
+  const cut = (i2) => wrap(figure(c.master, lookOf(c, traits[i2])), `${c.title} #${i2 + 1}`);
+  await Promise.all([
+    ...[...made].map(([i2, { f }]) => writeFile3(join5(out, "art", `${f}.svg`), cut(i2))),
+    writeFile3(join5(out, "art/icon.svg"), cut(few[0].i)),
+    cp(store.at("set", "sheet.png"), join5(out, "art/share.png")),
+    cp(join5(page, "fonts"), join5(out, "fonts"), { recursive: true })
+  ]);
+  await writeFile3(join5(out, "index.html"), html);
+  return { file: join5(out, "index.html"), pictures: made.size };
+}
+
 // src/cli.ts
 var TRIES = 3;
-var COMMANDS = ["new", "status", "grid", "character", "choose", "part", "view", "make", "verify", "pack", "clean"];
+var COMMANDS = ["new", "status", "grid", "character", "choose", "part", "view", "make", "verify", "pack", "site", "clean"];
 var good = (next, more = {}) => ({ ok: true, problems: [], next, ...more });
 var bad = (problems, next, more = {}) => ({ ok: false, problems, next, ...more });
 async function status(store) {
@@ -24110,16 +24217,16 @@ async function status(store) {
 }
 async function showCharacter(store, master, idea) {
   const svg = draw(master, firstLook(idea), "Character"), files = [store.at("pictures", "character.png"), store.at("pictures", "character-small.png")];
-  await writeFile3(files[0], await png(svg, SIZE));
-  await writeFile3(files[1], await sheet([svg, svg], 96, 2, true));
-  await writeFile3(store.at("pictures", "bare.png"), await png(draw(master, { ...firstLook(idea), bg: "#ffffff" }, "Bare"), SIZE));
+  await writeFile4(files[0], await png(svg, SIZE));
+  await writeFile4(files[1], await sheet([svg, svg], 96, 2, true));
+  await writeFile4(store.at("pictures", "bare.png"), await png(draw(master, { ...firstLook(idea), bg: "#ffffff" }, "Bare"), SIZE));
   return files;
 }
 async function places(store) {
-  const bare = await readFile5(store.at("pictures", "bare.png"));
+  const bare = await readFile6(store.at("pictures", "bare.png"));
   return Promise.all(Object.entries((await store.accepted()).character.zones).map(async ([group, zone2]) => {
     const file2 = store.at("pictures", `place-${group}.png`);
-    await writeFile3(file2, await grid(bare, zone2));
+    await writeFile4(file2, await grid(bare, zone2));
     return file2;
   }));
 }
@@ -24136,7 +24243,7 @@ async function character(store) {
   const problems = await masterProblems(master);
   if (problems.length) {
     const file2 = store.at("pictures", "character-try.png");
-    await writeFile3(file2, await png(draw(master, firstLook(idea), "Try"), SIZE));
+    await writeFile4(file2, await png(draw(master, firstLook(idea), "Try"), SIZE));
     return bad(problems, again, { pictures: [file2] });
   }
   const accepted = await store.accepted(), dropped = [];
@@ -24172,7 +24279,7 @@ async function part(store, file2) {
   if (tries > TRIES) return bad([`"${id2}" had three tries`], `Tell the maker it did not work out and suggest a simpler idea. If they want this one again, write {"redo":"${id2}"} to choice.json and run choose with choice.json.`);
   accepted.tries[id2] = tries;
   const picture = store.at("pictures", `${slug(id2)}.png`);
-  await writeFile3(picture, await png(draw(accepted.character, { ...firstLook(idea), bg: "#ffffff", parts: { [value.group]: value } }, value.name), SIZE));
+  await writeFile4(picture, await png(draw(accepted.character, { ...firstLook(idea), bg: "#ffffff", parts: { [value.group]: value } }, value.name), SIZE));
   const problems = await fitProblems(accepted.character, value);
   if (!problems.length) accepted.parts[id2] = value;
   await store.saveAccepted(accepted);
@@ -24191,10 +24298,10 @@ async function command(args, progress, mix = online(process.env.TRAITSMITH_SITE)
     if (name === "status") return await status(store);
     if (!await store.exists()) return bad(["There is no project in that folder"], "Run new first.");
     if (name === "grid") {
-      const picture = await readFile5(await store.inside(rest[0] ?? "")), scale = external_exports.coerce.number().min(0.6).max(1).parse(rest[1] ?? 1);
+      const picture = await readFile6(await store.inside(rest[0] ?? "")), scale = external_exports.coerce.number().min(0.6).max(1).parse(rest[1] ?? 1);
       const files = [store.at("pictures", "concept.png"), store.at("pictures", "concept-grid.png")], fitted = await placed(picture, scale);
-      await writeFile3(files[0], fitted);
-      await writeFile3(files[1], await grid(fitted));
+      await writeFile4(files[0], fitted);
+      await writeFile4(files[1], await grid(fitted));
       return good("Open both pictures. Read positions from the grid and write character.json.", { pictures: files });
     }
     if (name === "character") return await store.alone(() => character(store));
@@ -24229,6 +24336,10 @@ async function command(args, progress, mix = online(process.env.TRAITSMITH_SITE)
       await useCode(site, rest[0], set2);
       await store.alone(async () => store.saveAccepted({ ...await store.accepted(), clean: rest[0] }));
       return good("The mark is off for this collection. Run make, which gives the same pieces without it, and then pack.");
+    }
+    if (name === "site") {
+      const { file: file2 } = await website(store, mix);
+      return good("Open this page yourself, at phone and desktop width, and correct what does not work. Then show it to the maker. It is a folder on their computer: nobody else sees it until they put it online.", { file: file2 });
     }
     if (name === "pack") {
       const file2 = await pack(store);
