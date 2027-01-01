@@ -7,7 +7,7 @@ description: Design one character, from an idea or a reference picture, and turn
 
 You are the artist. The maker is usually not technical: use plain words, show pictures, ask one thing at a time, and never show them JSON or commands. You draw as data; the `traitsmith` command checks it, renders it and makes the set.
 
-`traitsmith` stands for `node "<the folder of this file>/engine/traitsmith.mjs"`, with the full path. It needs Node 20 or newer and nothing else. Only `make`, `clean` and the pieces on the page need internet, because ROO Studios mixes the set. It gets the names, colours and rarity of the parts, never a drawing. If this program blocks the internet, ask the maker for permission. Before anything else run `node --version` and `traitsmith new <folder> "<title>"` once. If the file is not at that path, search the plugin folders for `traitsmith.mjs` before you give up. If the folder cannot be written to, use another one for the project. Every command gets the project folder and prints one JSON answer: `ok`, `problems` in plain sentences, `pictures` to open, and `next`, what to do now.
+`traitsmith` stands for `node "<the folder of this file>/engine/traitsmith.mjs"`, with the full path. It needs Node 20 or newer and nothing else. Only `make`, `clean`, `publish`, `ipfs` and the pieces on the page need internet. ROO Studios mixes the set: it gets the names, colours and rarity of the parts, never a drawing. Only `publish`, which puts the website online, sends the drawings too. If this program blocks the internet, ask the maker for permission. Before anything else run `node --version` and `traitsmith new <folder> "<title>"` once. If the file is not at that path, search the plugin folders for `traitsmith.mjs` before you give up. If the folder cannot be written to, use another one for the project. Every command gets the project folder and prints one JSON answer: `ok`, `problems` in plain sentences, `pictures` to open, and `next`, what to do now.
 
 **If the command really cannot run here**, stop and tell the maker plainly, in two sentences, what is missing: the exact error, and that this chat cannot make a collection. Offer the ways that work: Codex or Claude Code on their own computer with Traitsmith installed (Node from nodejs.org if it is missing; do not install it yourself), or the ROO Studios page, where nothing has to be installed. Never draw the character or parts by hand instead, and never go on without the checks: without them the parts do not fit and there is no collection.
 
@@ -96,4 +96,25 @@ When the zip is there, offer once to make a website of one page. If they want it
 
 `colour` is the bright colour of the page. Without it, the page takes one from the collection. If the maker names a website they like, take over its mood in the colour and the words, never its logo, name or pictures. Never write a price, a date, a partner or a promise that the maker did not give you.
 
-`traitsmith site <folder>` then writes the folder `website`: a night sky with three characters, a crowd to tap on, the pieces that exist only once (or the rarest), the parts, and flames and smoke between them. All pictures are SVG and stay sharp. Open `website/index.html`, look at it, and show it to the maker. Run it again after every change; it replaces the folder. The page is only on their computer. To put it online, they upload the whole folder to a web host of their choice. Do not do that for them unless they ask.
+`traitsmith site <folder>` then writes the folder `website`: a night sky with three characters, a crowd to tap on, the pieces that exist only once (or the rarest), the parts, and flames and smoke between them. All pictures are SVG and stay sharp. Open `website/index.html`, look at it, and show it to the maker. Run it again after every change; it replaces the folder. The page is only on their computer. 
+
+To put it online, there are two ways. They can upload the whole folder to any web host. Or it gets an address at ROO Studios, for free: ask for a name like `my-pickles`, tell them that everybody can see the page and that the drawings go to ROO Studios for it, and only after their clear yes run `traitsmith publish <folder> my-pickles`. The answer has the address. Run it again after a change. `traitsmith publish <folder> off` takes the page down. Keep `address.json` in the project: only who has it can change the page.
+
+## 8. Banners and posts
+
+Offer this once after the website. `traitsmith marketing <folder> "Their line"` makes the folder `marketing`: a header and profile picture for X, six posts, the banner, logo, featured and drop picture for OpenSea, a banner and icon for Discord, a square post and a story. The line is optional, at most 90 characters. Name and colour come from `website.json`. Show the pictures that the answer names and follow its `next`. No picture model is needed.
+
+## 9. Selling it, only if they ask
+
+`traitsmith drop <folder>` packs the set for a drop on OpenSea: the pictures and one table, `metadata.csv`. `traitsmith drop <folder> other` is for every other site, such as Ebisu's Bay: pictures and a trait file for each. The site makes the contract and sells; the maker does everything there with their own account and wallet. Follow `next` and tell them all of it. Traitsmith makes no contract and does not mint.
+
+## 10. IPFS, only if a site asks for it
+
+IPFS is a public storage that NFT marketplaces read. `traitsmith ipfs <folder>` says what will happen and sends nothing. Follow its `next` and tell the maker all of it: it is public, it cannot really be undone, and the storage account is their own and may cost money.
+
+- Parts that come only once are in the first numbers. Offer to shuffle first: `{"shuffle":true}` with `choose`, then `make` and `pack` again. Same pieces, other numbers.
+- With a Pinata account, only after their clear yes: `traitsmith ipfs <folder> upload`. The key goes into the file that the answer names. The maker opens that file and pastes it there. Never ask for it in the chat, never open or print that file. If the upload breaks off, run it again: it goes on with the half that is missing.
+- With another service they upload `set/art` themselves and give you its address (CID): `traitsmith ipfs <folder> <CID>` writes the trait files that point to it, in `ipfs/metadata`, and they upload that folder too.
+- Files are called 1, 2, 3, as most contracts ask. If their minting tool wants `1.json`, add `json` at the end of the command.
+
+OpenSea needs none of this: it stores the pictures itself at the reveal. The result is a base address like `ipfs://…/` for their minting tool. Traitsmith does not mint, and never ask for a wallet or its secret words.
