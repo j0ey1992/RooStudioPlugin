@@ -23987,6 +23987,7 @@ var short = (title) => {
 };
 var bandOf = (c, said) => said.colour ?? [...Object.values(c.idea.backgrounds), ...Object.values(c.idea.skins).flatMap((s) => [s.light, s.base])].filter(bright).sort((a, b) => strong(b) - strong(a))[0] ?? "#4cdbff";
 bandOf.dark = (hex4) => light(hex4) < 0.18;
+var inkOn = (hex4) => bandOf.dark(hex4) ? "#ffffff" : "#10131c";
 var many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
 async function website(store, mix) {
   if (!await isMade(store)) throw Error("The set is not made yet, or something changed since. Make it first.");
@@ -24013,7 +24014,7 @@ async function drawPage(c, traits, said, out, sheet2, address) {
   const made = /* @__PURE__ */ new Map();
   const piece = (i2, name2 = `#${i2 + 1}`) => {
     const t = traits[i2], f = `piece-${i2 + 1}`, wears = ["skin", ...DRAWN].filter((g) => t[g] !== "None").map((g) => `${LABELS[g]}: ${t[g]}.`).join(" ");
-    made.set(i2, { f, name: name2, made: wears, bg: c.idea.backgrounds[t.bg] });
+    made.set(i2, { f, name: name2, made: wears, bg: c.idea.backgrounds[t.bg], on: inkOn(c.idea.backgrounds[t.bg]) });
     return made.get(i2);
   };
   const CROWDED = crowd.map((i2) => piece(i2)), ONE = few.map(({ i: i2, name: name2 }) => piece(i2, name2));
@@ -24037,6 +24038,7 @@ async function drawPage(c, traits, said, out, sheet2, address) {
     band2: darker(band, 0.88),
     band3: darker(band, 0.74),
     one: ONE[0].bg,
+    on: ONE[0].on,
     size: Math.min(20, 88 / (name.length * 0.7)).toFixed(1),
     small: Math.min(27, 88 / (longest * 0.72)).toFixed(1),
     see: singles ? `See the ${few.length} one-of-ones` : `See the ${few.length} rarest`,
@@ -24149,25 +24151,22 @@ function banner(c, traits, said, { size: [W2, H], sort, who = 0 }, message) {
     return `<g transform="translate(${x2.toFixed(1)} ${y.toFixed(1)}) scale(${(s / SIZE).toFixed(5)})">${figure(c.master, lookOf(c, traits[i2])).replaceAll(' id="', ` id="${own2}`).replaceAll("url(#", `url(#${own2}`)}</g>`;
   };
   const put = (t, x2, y, fill = INK) => `<g fill="${fill}" transform="translate(${x2.toFixed(1)} ${y.toFixed(1)})">${t.shape}</g>`;
-  const floor = (x0, x1, s, open3 = false) => {
-    const fit = Math.max(1, Math.round((x1 - x0) / (s * 0.62))), gap = (x1 - x0) / fit, at = (k, half) => x0 + (k + 0.5 + half) * gap - s / 2;
-    const behind = Array.from({ length: fit + 1 }, (_, k) => (
-      /* nobody stands on the words next to it */
-      open3 && k === 0 ? "" : body2(pick2(fit + k), at(k, -0.5) - s * 0.14, H - s * 1.28, s * 1.28)
-    )), front = Array.from({ length: fit }, (_, k) => body2(pick2(k), at(k, 0), H - s, s));
+  const floor = (x0, x1, s) => {
+    const fit = Math.max(1, Math.round((x1 - x0 - s) / (s * 0.62)) + 1), gap = fit > 1 ? (x1 - x0 - s) / (fit - 1) : 0, from = fit > 1 ? x0 : (x0 + x1 - s) / 2;
+    const behind = Array.from({ length: fit - 1 }, (_, k) => body2(pick2(fit + k), from + (k + 0.5) * gap - s * 0.14, H - s * 1.28, s * 1.28)), front = Array.from({ length: fit }, (_, k) => body2(pick2(k), from + k * gap, H - s, s));
     return [...behind, ...front].join("");
   };
   let inside = `<rect width="${W2}" height="${H}" fill="${band}"/>`;
   if (sort === "header") {
     const t = text(name, "heavy", W2 * 0.31, H * 0.36, 2), l = text(line, "plain", W2 * 0.28, H * 0.14, 2, H * 0.07);
-    inside += floor(W2 * 0.345 + H * 0.12, W2 + H * 0.1, H * 0.78, true) + put(t, W2 * 0.035, H * 0.1) + put(l, W2 * 0.035, H * 0.1 + t.height + H * 0.035);
+    inside += floor(W2 * 0.345, W2 - H * 0.01, H * 0.78) + put(t, W2 * 0.035, H * 0.1) + put(l, W2 * 0.035, H * 0.1 + t.height + H * 0.035);
   } else if (sort === "crowd") {
     const wide = W2 > H * 1.1, pad = Math.min(W2, H) * 0.07, t = text(name, "heavy", W2 - 2 * pad, H * (wide ? 0.26 : 0.24), wide ? 1 : 3), l = text(line, "plain", W2 - 2 * pad, H * 0.09, 2, Math.min(W2, H) * 0.05);
     const s = Math.min((H - pad - t.height - l.height - pad * 0.9) / 1.28, W2 * (H > W2 * 1.5 ? 0.8 : 0.62));
-    inside += floor(-s * 0.1, W2 + s * 0.1, s) + put(t, pad, pad) + put(l, pad, pad + t.height + pad * 0.25);
+    inside += floor(0, W2, s) + put(t, pad, pad) + put(l, pad, pad + t.height + pad * 0.25);
   } else if (sort === "count") {
     const s = H * 0.96, t = text(n, "heavy", W2 * 0.38, H * 0.4, 1), l = text(message ?? "Every one is different", "heavy", W2 * 0.36, H * 0.26, 3, H * 0.1);
-    inside += body2(pick2(3), W2 - s * 0.96, H - s, s) + put(t, W2 * 0.05, H * 0.13) + put(l, W2 * 0.05, H * 0.13 + t.height + H * 0.05);
+    inside += body2(pick2(3), W2 - s, H - s, s) + put(t, W2 * 0.05, H * 0.13) + put(l, W2 * 0.05, H * 0.13 + t.height + H * 0.05);
   } else if (sort === "one") {
     const i2 = pick2(who), look = lookOf(c, traits[i2]), s = H * 0.96, own2 = DRAWN.filter((g) => traits[i2][g] !== "None").map((g) => [LABELS[g], traits[i2][g]]).slice(0, 5);
     const t = text(`#${i2 + 1}`, "heavy", W2 * 0.4, H * 0.2, 1), dark = bandOf.dark(look.bg), fill = dark ? "#ffffff" : INK;
@@ -24177,15 +24176,15 @@ function banner(c, traits, said, { size: [W2, H], sort, who = 0 }, message) {
       inside += put(text(label2, "plain", W2 * 0.34, H * 0.03, 1, H * 0.03), W2 * 0.05, y, fill) + put(text(value, "heavy", W2 * 0.36, H * 0.06, 1, H * 0.052), W2 * 0.05, y + H * 0.038, fill);
     });
   } else {
-    const rows = 3, s = H / rows, cols = Math.ceil(W2 / s), x0 = (W2 - cols * s) / 2, span = cols >= 5 ? 3 : 2, from = Math.floor((cols - span) / 2);
+    const rows = 3, s = H / rows, cols = Math.max(3, Math.floor(W2 / s)), w = W2 / cols, span = cols >= 5 ? 3 : 2, from = Math.floor((cols - span) / 2);
     let k = 0;
     for (let row = 0; row < rows; row++) for (let col = 0; col < cols; col++) {
       if (row === 1 && col >= from && col < from + span) continue;
-      const i2 = pick2(k++), x3 = x0 + col * s, y = row * s, clip = `tile-${made}`;
-      inside += `<clipPath id="${clip}"><rect x="${x3.toFixed(1)}" y="${y.toFixed(1)}" width="${(s + 0.6).toFixed(1)}" height="${(s + 0.6).toFixed(1)}"/></clipPath><g clip-path="url(#${clip})"><rect x="${x3.toFixed(1)}" y="${y.toFixed(1)}" width="${(s + 0.6).toFixed(1)}" height="${(s + 0.6).toFixed(1)}" fill="${lookOf(c, traits[i2]).bg}"/>${body2(i2, x3, y, s)}</g>`;
+      const i2 = pick2(k++), x3 = col * w, y = row * s, clip = `tile-${made}`;
+      inside += `<clipPath id="${clip}"><rect x="${x3.toFixed(1)}" y="${y.toFixed(1)}" width="${(w + 0.6).toFixed(1)}" height="${(s + 0.6).toFixed(1)}"/></clipPath><g clip-path="url(#${clip})"><rect x="${x3.toFixed(1)}" y="${y.toFixed(1)}" width="${(w + 0.6).toFixed(1)}" height="${(s + 0.6).toFixed(1)}" fill="${lookOf(c, traits[i2]).bg}"/>${body2(i2, x3 + (w - s) / 2, y, s)}</g>`;
     }
-    const t = text(name, "heavy", span * s * 0.86, s * 0.6, 2), x2 = x0 + from * s;
-    inside += `<rect x="${x2.toFixed(1)}" y="${s.toFixed(1)}" width="${(span * s).toFixed(1)}" height="${s.toFixed(1)}" fill="${band}"/>${put(t, x2 + (span * s - t.width) / 2, s + (s - t.height + 0.22 * t.size) / 2)}`;
+    const t = text(name, "heavy", span * w * 0.86, s * 0.6, 2), x2 = from * w;
+    inside += `<rect x="${x2.toFixed(1)}" y="${s.toFixed(1)}" width="${(span * w).toFixed(1)}" height="${s.toFixed(1)}" fill="${band}"/>${put(t, x2 + (span * w - t.width) / 2, s + (s - t.height + 0.22 * t.size) / 2)}`;
   }
   if (!c.clean) {
     const k = Math.max(0.5, Math.min(W2, H) / 1e3);
@@ -24325,9 +24324,10 @@ async function links(store, art2, json2 = false) {
   }));
   return out;
 }
+var fingerprint = (c) => createHash3("sha256").update(Store.mark(c)).digest("hex");
 async function publish(store, key2, json2 = false, send = pinata()) {
   await ready2(store);
-  const file2 = store.at("ipfs.json"), c = await store.collection(), of = createHash3("sha256").update(Store.mark(c)).digest("hex"), name = slug(c.title) || "collection";
+  const file2 = store.at("ipfs.json"), c = await store.collection(), of = fingerprint(c), name = slug(c.title) || "collection";
   const kept = existsSync4(file2) ? await readJson(file2).then((v) => v).catch(() => null) : null;
   const sent = kept?.of === of ? kept : { of, art: await send(key2, store.at("set", "art"), `${name}-pictures`), json: json2 };
   await save(file2, sent);
@@ -24375,7 +24375,7 @@ async function putSite(site, what) {
   }
   const said = await answer2.json().catch(() => null);
   if (!answer2.ok) throw Error(typeof said?.problem === "string" ? said.problem : DOWN);
-  return String(said?.url ?? "");
+  return { url: String(said?.url ?? ""), ...typeof said?.page === "string" ? { page: said.page } : {} };
 }
 async function useCode(site, code, set2) {
   let answer2;
@@ -24681,7 +24681,7 @@ async function command(args, progress, mix = online(process.env.TRAITSMITH_SITE)
     }
     if (name === "publish") {
       const file2 = store.at("address.json"), [address] = rest;
-      if (!address) return bad(["Give a name for the address, like my-pickles, or off to take the website down"], "Ask the maker for a name of 3 to 30 small letters, digits or dashes. Tell them that everybody can see the website, and that the drawings of the collection go to ROO Studios for it. Only after their yes, run publish with the folder and that name.");
+      if (!address) return bad(["Give a name for the address, like my-pickles, or off to take the website down"], "Ask the maker for a name of 3 to 30 small letters, digits or dashes. Tell them that everybody can see the website, that the drawings of the collection go to ROO Studios for it, and that it also gets a page in Latest creations on roostudios.net with its name, twelve pieces and the link. If they do not want that last part, add the word private after the address. Only after their yes, run publish with the folder and that name.");
       const { secret } = await readJson(file2).then((v) => external_exports.object({ secret: external_exports.string().min(32) }).parse(v)).catch(async (error62) => {
         if (error62.code !== "ENOENT") throw error62;
         const made = { secret: randomBytes6(24).toString("hex") };
@@ -24694,8 +24694,8 @@ async function command(args, progress, mix = online(process.env.TRAITSMITH_SITE)
       }
       if (!await isMade(store)) return bad(["The set is not made yet, or something changed since"], "Run make first.");
       const [idea, accepted, choices, words2] = await Promise.all([store.idea(), store.accepted(), store.choices(), wordsOf(store)]);
-      const url2 = await putSite(site, { address, secret, collection: { idea, character: accepted.character, parts: Object.values(accepted.parts), choices, words: words2, code: accepted.clean, set: accepted.set } });
-      return good("The website is online for everybody. Open the address, look at it, and give it to the maker. Run publish again after a change, or with the word off to take it down.", { url: url2 });
+      const { url: url2, page } = await putSite(site, { address, secret, show: rest[1] !== "private", collection: { idea, character: accepted.character, parts: Object.values(accepted.parts), choices, words: words2, code: accepted.clean, set: accepted.set } });
+      return good("The website is online for everybody. Open the address, look at it, and give it to the maker. Run publish again after a change, or with the word off to take it down." + (page ? " The collection also has its own page in Latest creations on roostudios.net: give them that link too. To leave that page out, run publish again with the word private after the address." : ""), { url: url2, ...page ? { page } : {} });
     }
     if (name === "marketing") {
       const problem = messageProblem(rest[0]);

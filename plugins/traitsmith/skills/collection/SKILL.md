@@ -25,7 +25,7 @@ You are the artist. The maker is usually not technical: use plain words, show pi
 
 ## 1. The idea
 
-Ask what the character is and what mood it has, in one question. If they already said what it is, do not ask again. Suggest something if they have no idea. If they give you a picture, open it, study it and follow it closely: the same kind of creature, head shape, ears, face, proportions, markings, colours, the way it is turned, and the same line and shading. Beside their picture the result must look like it comes from the same collection. What sits loosely on it (hat, glasses, special eyes, outfit) becomes one of the parts instead. Show the picture to your image tool too, if it takes pictures.
+Ask what the character is and what mood it has, in one question. If they already said what it is, do not ask again. Suggest something if they have no idea. In the same message ask how many pieces they want, unless they said so: 100, 1,000, 5,000 or 10,000, or any number up to 10,000. Keep that number: it decides how many parts you propose, and it is the number of the finished set. If they do not mind, take 1,000. If they give you a picture, open it, study it and follow it closely: the same kind of creature, head shape, ears, face, proportions, markings, colours, the way it is turned, and the same line and shading. Beside their picture the result must look like it comes from the same collection. What sits loosely on it (hat, glasses, special eyes, outfit) becomes one of the parts instead. Show the picture to your image tool too, if it takes pictures.
 
 Make a short idea richer before you draw. Keep every word the maker chose, and add: one surprise that makes people smile, one contradiction (a tiny animal with a huge ego), a small world (a job, a hobby, a place) that gives hats and outfits a reason, and a strong silhouette. Without a picture, skip the first thing everybody would draw. Tell the maker your richer version in two or three sentences and go straight on to the pictures; they can correct it when they pick. If the maker has no picture and did not say how it should be drawn, offer the styles in [reference/looks.md](reference/looks.md) by name, in one line. It is their choice, and skipping it is fine.
 
@@ -60,7 +60,7 @@ Propose a list the maker can change. It should fit the character's world and be 
 | a 24-piece try | 4 | 3 | 2 | 2 | 1 | 1 |
 | 10,000 pieces | 16 | 16 | 12 | 10 | 6 | 6 |
 
-Say before you start that every part costs some of their plan, and suggest the 24-piece try first.
+Say before you start that every part costs some of their plan, and suggest the 24-piece try first, before the number they asked for. For a number in between, propose a number of parts in between.
 
 For each part read [reference/part.md](reference/part.md) once, open the place picture of its group, write `parts/<name>.json` ([example](examples/pickle/parts/jar-lid.json), [worn](examples/pickle/jar-lid.png)) and run `traitsmith part <folder> parts/<name>.json`. Show finished parts in small groups.
 
@@ -98,7 +98,7 @@ When the zip is there, offer once to make a website of one page. If they want it
 
 `traitsmith site <folder>` then writes the folder `website`: a night sky with three characters, a crowd to tap on, the pieces that exist only once (or the rarest), the parts, and flames and smoke between them. All pictures are SVG and stay sharp. Open `website/index.html`, look at it, and show it to the maker. Run it again after every change; it replaces the folder. The page is only on their computer. 
 
-To put it online, there are two ways. They can upload the whole folder to any web host. Or it gets an address at ROO Studios, for free: ask for a name like `my-pickles`, tell them that everybody can see the page and that the drawings go to ROO Studios for it, and only after their clear yes run `traitsmith publish <folder> my-pickles`. The answer has the address. Run it again after a change. `traitsmith publish <folder> off` takes the page down. Keep `address.json` in the project: only who has it can change the page.
+To put it online, there are two ways. They can upload the whole folder to any web host. Or it gets an address at ROO Studios, for free: ask for a name like `my-pickles`, tell them that everybody can see the page, that the drawings go to ROO Studios for it, and that the collection also gets its own page in Latest creations on roostudios.net, with its name, twelve pieces and the link to the website. Only after their clear yes run `traitsmith publish <folder> my-pickles`, or `traitsmith publish <folder> my-pickles private` if they do not want to be in Latest creations. The answer has both addresses; give them both. Run it again after a change. `traitsmith publish <folder> off` takes the page down. Keep `address.json` in the project: only who has it can change the page.
 
 ## 8. Banners and posts
 
